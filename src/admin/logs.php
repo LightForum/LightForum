@@ -176,10 +176,11 @@ switch ($action) {
                                 <div class="col-md-2">
                                     <select class="form-select" name="type">
                                         <option value="">所有类型</option>
-                                        <?php if (isset($log_types)): ?>
-                                            <?php foreach ($log_types as $log_type): ?>
-                                                <option value="<?php echo $log_type['type']; ?>" <?php echo $type === $log_type['type'] ? 'selected' : ''; ?>>
-                                                    <?php echo $log_type['type']; ?>
+                                        <?php if (isset($log_types)): ?><?php foreach ($log_types as $log_type): ?>
+
+                                                <option value="<?php echo $log_type['target_type']; ?>" <?php echo $type === $log_type['target_type'] ? 'selected' : ''; ?>>
+                                                    <?php echo $log_type['target_type']; ?>
+
                                                 </option>
                                             <?php endforeach; ?>
                                         <?php endif; ?>

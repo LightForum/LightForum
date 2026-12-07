@@ -436,7 +436,7 @@ switch ($action) {
                                         <tr>
                                             <td><?php echo $topic['id']; ?></td>
                                             <td>
-                                                <a href="../topic.php?id=<?php echo $topic['id']; ?>" target="_blank">
+                                                <a href="<?php echo getTopicUrl($topic['id']); ?>" target="_blank">
                                                     <?php echo htmlspecialchars(mb_substr($topic['title'], 0, 30)) . (mb_strlen($topic['title']) > 30 ? '...' : ''); ?>
                                                 </a>
                                             </td>

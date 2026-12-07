@@ -1,4 +1,5 @@
 <?php
+
 /**
  * 分类页面 - 支持伪静态URL
  */
@@ -27,30 +28,30 @@ $topics_per_page = (int)getSetting('topics_per_page', 20);
 try {
     $db = Database::getInstance();
     $prefix = defined('DB_PREFIX') ? DB_PREFIX : 'forum_';
-    
+
     // 获取分类信息
     $category = $db->fetch(
         "SELECT * FROM `{$prefix}categories` WHERE `id` = :id",
         ['id' => $category_id]
     );
-    
+
     if (!$category) {
         header('Location: ' . getHomeUrl());
         exit;
     }
-    
+
     // 获取该分类下的主题总数
     $total_topics = $db->fetchColumn(
         "SELECT COUNT(*) FROM `{$prefix}topics` WHERE `category_id` = :category_id AND `status` = 'published'",
         ['category_id' => $category_id]
     );
-    
+
     // 计算总页数
     $total_pages = ceil($total_topics / $topics_per_page);
-    
+
     // 获取当前页的主题列表
     $offset = ($page - 1) * $topics_per_page;
-    
+
     $topics = $db->fetchAll(
         "SELECT t.*, u.username, lu.username as last_post_username
         FROM `{$prefix}topics` t 
@@ -65,7 +66,6 @@ try {
             'limit' => $topics_per_page
         ]
     );
-    
 } catch (Exception $e) {
     $error = '加载分类信息失败: ' . $e->getMessage();
 }
@@ -91,13 +91,13 @@ include __DIR__ . '/templates/header.php';
                 </ol>
             </nav>
         </div>
-        
+
         <?php if (!empty($category['description'])): ?>
             <div class="alert alert-info mb-4">
                 <?php echo nl2br(htmlspecialchars($category['description'])); ?>
             </div>
         <?php endif; ?>
-        
+
         <div class="d-flex justify-content-between align-items-center mb-3">
             <div>
                 <span class="text-muted">共 <?php echo $total_topics; ?> 个主题</span>
@@ -106,7 +106,7 @@ include __DIR__ . '/templates/header.php';
                 <a href="<?php echo getNewTopicUrl($category_id); ?>" class="btn btn-primary">发布新主题</a>
             <?php endif; ?>
         </div>
-        
+
         <?php if (empty($topics)): ?>
             <div class="alert alert-info">该分类下暂无主题</div>
         <?php else: ?>
@@ -140,12 +140,12 @@ include __DIR__ . '/templates/header.php';
                     </a>
                 <?php endforeach; ?>
             </div>
-            
+
             <?php if ($total_pages > 1): ?>
                 <div class="mb-4">
-                    <?php 
-                        $pagination_url = getPaginationUrlPattern('category.php', ['id' => $category_id]);
-                        echo generatePagination($page, $total_pages, $pagination_url); 
+                    <?php
+                    $pagination_url = getPaginationUrlPattern('category.php', ['id' => $category_id]);
+                    echo generatePagination($page, $total_pages, $pagination_url);
                     ?>
                 </div>
             <?php endif; ?>

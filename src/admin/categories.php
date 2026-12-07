@@ -1,6 +1,6 @@
 <?php
 /**
- * 分类管理页面
+ * 分类版块页面
  */
 
 // 加载配置和函数
@@ -333,7 +333,7 @@ switch ($action) {
         }
         
         // 设置页面标题
-        $page_title = '分类管理';
+        $page_title = '分类版块';
         
         // 加载页面头部
         include __DIR__ . '/templates/admin_header.php';
@@ -347,7 +347,7 @@ switch ($action) {
                 <!-- 主内容区 -->
                 <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
                     <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
-                        <h1 class="h2">分类管理</h1>
+                        <h1 class="h2">分类版块</h1>
                         <div class="btn-toolbar mb-2 mb-md-0">
                             <div class="btn-group me-2">
                                 <a href="categories.php?action=add" class="btn btn-sm btn-outline-secondary">添加分类</a>
@@ -368,7 +368,7 @@ switch ($action) {
                             <thead>
                                 <tr>
                                     <th>ID</th>
-                                    <th>标题</th>
+                                    <th>板块名称</th>
                                     <th>描述</th>
                                     <th>主题数</th>
                                     <th>排序</th>
@@ -381,7 +381,9 @@ switch ($action) {
                                     <?php foreach ($categories as $category): ?>
                                         <tr>
                                             <td><?php echo $category['id']; ?></td>
-                                            <td><?php echo htmlspecialchars($category['title']); ?></td>
+                                            <td>
+                                                <a href="<?php echo getCategoryUrl($category['id']); ?>" class=""><?php echo htmlspecialchars($category['title']); ?></a>
+                                            </td>
                                             <td><?php echo htmlspecialchars(mb_substr($category['description'], 0, 50)) . (mb_strlen($category['description']) > 50 ? '...' : ''); ?></td>
                                             <td><?php echo $category['topic_count']; ?></td>
                                             <td><?php echo $category['sort_order']; ?></td>

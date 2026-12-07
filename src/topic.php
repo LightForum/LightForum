@@ -203,7 +203,7 @@ include __DIR__ . '/templates/header.php';
                 </div>
                 <div class="card-body">
                     <div class="topic-content">
-                        <?php echo nl2br($topic['content']); ?>
+                        <?php echo $topic['content']; ?>
                     </div>
                 </div>
             </div>

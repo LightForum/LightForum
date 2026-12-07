@@ -20,7 +20,7 @@ function getBaseUrl()
     $protocol = isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https://' : 'http://';
     $host = defined('SITE_DOMAIN') ? SITE_DOMAIN : $_SERVER['HTTP_HOST'];
     $path = dirname($_SERVER['SCRIPT_NAME']);
-    $path = $path === '/' ? '' : $path;
+    $path = $path === '/' || $path === '/admin' ? '' : $path;
 
     return $protocol . $host . $path;
 }

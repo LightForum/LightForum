@@ -21,7 +21,7 @@
             <li class="nav-item">
                 <a class="nav-link <?php echo basename($_SERVER['PHP_SELF']) === 'categories.php' ? 'active' : ''; ?>" href="categories.php">
                     <i class="bi bi-folder me-1"></i>
-                    分类管理
+                    分类版块
                 </a>
             </li>
             <li class="nav-item">

@@ -14,15 +14,16 @@
 
 /*********************** 基本参数 ***********************/
 header("Content-Type: text/html; charset=utf-8");
-header("X-Powered-By: uz");
+header("X-Powered-By: LightForum");
 date_default_timezone_set('PRC');
 session_start();
 /*********************** 基本参数 ***********************/
 
 
 /*********************** 上传项配置区 开始 ***********************/
+$host = defined('SITE_DOMAIN') ? SITE_DOMAIN : $_SERVER['HTTP_HOST'];
 //获取域名
-$http = (_isHttps() ? 'https://' : 'http://') . $_SERVER['HTTP_HOST'];
+$http = (_isHttps() ? 'https://' : 'http://') . $host;
 
 // 绝对路径
 define('URL',$_SERVER['DOCUMENT_ROOT']);

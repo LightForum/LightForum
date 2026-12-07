@@ -547,7 +547,11 @@ switch ($action) {
                                     <?php foreach ($users as $user): ?>
                                         <tr>
                                             <td><?php echo $user['id']; ?></td>
-                                            <td><?php echo htmlspecialchars($user['username']); ?></td>
+                                            <td>
+                                                <a href="<?php echo getUserProfileUrl($user['id']); ?>" target="_blank">
+                                                    <?php echo htmlspecialchars($user['username']); ?>
+                                                </a>
+                                            </td>
                                             <td><?php echo htmlspecialchars($user['email']); ?></td>
                                             <td>
                                                 <?php if ($user['role'] === 'admin'): ?>
